@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>reef — @2lab.ai/beat-ui</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; background: #0c1315; overflow: hidden; }
@@ -43,22 +42,30 @@
   #start.gone { display: none; }
   #hint { position: absolute; left: 0; right: 0; bottom: 1.1%; text-align: center; font-size: calc(var(--u) * 2.05);
     color: rgba(16, 20, 20, .55); }
-  #hint a { color: inherit; }
+  #hint a, #start a { color: inherit; }
   @media (prefers-reduced-motion: reduce) { .row, #code { transition: none; } }
 </style>
+<noscript><style>
+  html, body { overflow: auto; }
+  #stage { width: min(90vw, 32rem); max-height: 100%; }
+  #sea, #code, #start #go, #hint { display: none; }
+  #start { position: static; width: 100%; transform: none; font-size: 1rem; }
+</style></noscript>
 </head>
 <body>
 <div id="stage">
   <canvas id="sea" aria-label="An ocean seen from above, drawn in letters: three sharks circle a float, small fish around it"></canvas>
   <div id="code" aria-live="off"></div>
   <div id="start" role="dialog" aria-label="Start">
-    <h1>reef beat</h1>
-    <p>turns a beat into live code, and the sharks hunt on the drop</p>
+    <h1>Reef · ASCII sharks</h1>
+    <p>A 140 BPM track writes its own code. Three sharks circle a float, then hunt on the drop.</p>
     <button id="go">▶ hear it on a demo song</button>
-    <p>a built-in beat plays and its code writes itself — no mic, no account</p>
+    <p>The music plays in your browser. No mic or account required.</p>
+    <noscript><p>Enable JavaScript for sound and animation. The first drop comes at bar 9.</p></noscript>
+    <p><a href="%DOCS_HOME%">Beat UI</a> · <a href="%BASE_URL%minimal">Minimal</a> · <a href="https://github.com/2lab-ai/beat-ui/tree/main/examples/reef">Reef source</a></p>
   </div>
-  <div id="hint">space ▶/❚❚ · D drop · Z hide code · <a href="%BASE_URL%">beat-ui</a></div>
+  <div id="hint">space ▶/❚❚ · D drop · Z hide code · <a href="%DOCS_HOME%">beat-ui</a></div>
 </div>
-<script type="module" src="./main.ts"></script>
+<script type="module" src="/reef/main.ts"></script>
 </body>
 </html>

@@ -1,32 +1,39 @@
 // Receipts for examples/reef (scenarios S1–S6): screenshots + window.__reef.state() numbers.
 // Usage: npm run build:site && PLAYWRIGHT_FROM=<package.json with playwright> node tools/capture.mjs [outDir]
 // Serves site-dist over HTTP (module scripts do not load from file://) and drives the page headless.
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import http from 'node:http';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { preview } from 'vite';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.resolve(root, process.argv[2] || 'docs/receipts/reef');
-const site = path.join(root, 'site-dist');
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM || path.join(root, 'package.json'))('playwright');
 fs.mkdirSync(out, { recursive: true });
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.map': 'application/json' };
-const server = http.createServer((req, res) => {
-  let p = path.join(site, decodeURIComponent(new URL(req.url, 'http://x').pathname));
-  if (p.endsWith('/')) p = path.join(p, 'index.html');
-  if (!p.startsWith(site) || !fs.existsSync(p)) {
-    res.writeHead(404).end();
-    return;
-  }
-  res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }).end(fs.readFileSync(p));
+const server = await preview({
+  configFile: path.join(root, 'vite.site.config.ts'),
+  preview: { host: '127.0.0.1', port: 0 },
 });
-await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
-const url = `http://127.0.0.1:${server.address().port}/beat-ui/reef/`;
+const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
+const url = `${origin}/beat-ui/reef`;
 
 const browser = await chromium.launch({ headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
+// Verify the slashless production routes and the reader's view without JavaScript.
+const reader = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 375, height: 810 } });
+for (const route of ['/beat-ui', '/beat-ui/minimal', '/beat-ui/reef']) {
+  const response = await reader.goto(origin + route);
+  assert.equal(response.status(), 200);
+  assert.equal(response.request().redirectedFrom(), null);
+  assert.equal(await reader.locator('link[rel="canonical"]').getAttribute('href'), `https://www.2lab.ai${route}`);
+  assert.ok(await reader.locator('h1').isVisible());
+  assert.ok(await reader.locator('a[href^="https://github.com/"]').first().isVisible());
+  assert.ok(await reader.locator('#go').isHidden());
+}
+await reader.close();
+
 // (software raster in headless: DPR 1 keeps it near real frame rates)
 const page = await browser.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 1 });
 const errors = [];
@@ -87,7 +94,7 @@ await shot('s6-codehidden', 'S6: 1.8 s after pressing Z');
 const mini = await browser.newPage({ viewport: { width: 640, height: 520 }, deviceScaleFactor: 1 });
 const miniErrors = [];
 mini.on('pageerror', (e) => miniErrors.push(String(e)));
-await mini.goto(url.replace('/reef/', '/minimal/'));
+await mini.goto(url.replace('/reef', '/minimal'));
 await mini.click('#go');
 await mini.waitForTimeout(6500);
 const minimal = await mini.evaluate(() => ({
@@ -100,8 +107,8 @@ console.log(`minimal: ${JSON.stringify(minimal)} errors=${miniErrors.length}`);
 
 fs.writeFileSync(
   path.join(out, 'metrics.json'),
-  `${JSON.stringify({ url: '/beat-ui/reef/', errors, log, minimal: { ...minimal, errors: miniErrors } }, null, 2)}\n`,
+  `${JSON.stringify({ url: '/beat-ui/reef', errors, log, minimal: { ...minimal, errors: miniErrors } }, null, 2)}\n`,
 );
 console.log(`errors: ${errors.length}`);
 await browser.close();
-server.close();
+await server.close();

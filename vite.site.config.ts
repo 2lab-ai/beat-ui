@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
+import { docs } from './tools/docs';
 
 /**
  * The examples are the docs' live pages. Built for the base `/beat-ui/` into `site-dist/beat-ui/`, the same shape as
@@ -10,6 +11,9 @@ const dir = base.replace(/^\/+|\/+$/g, '');
 
 export default defineConfig({
   base,
+  appType: 'mpa',
+  plugins: [docs(base)],
+  define: { 'import.meta.env.DOCS_HOME': JSON.stringify(dir ? `/${dir}` : '/') },
   root: resolve(__dirname, 'examples'),
   resolve: { alias: { '@2lab.ai/beat-ui': resolve(__dirname, 'src/index.ts') } },
   build: {
