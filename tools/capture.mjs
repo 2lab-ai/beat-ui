@@ -32,6 +32,26 @@ for (const route of ['/beat-ui', '/beat-ui/minimal', '/beat-ui/reef']) {
   assert.ok(await reader.locator('a[href^="https://github.com/"]').first().isVisible());
   assert.ok(await reader.locator('#go').isHidden());
 }
+// An overflow-hidden stage still reports the link as visible and allows programmatic scrolling.
+for (const [width, height] of [
+  [320, 320],
+  [568, 228],
+  [375, 810],
+]) {
+  await reader.setViewportSize({ width, height });
+  await reader.goto(url);
+  const source = reader.getByRole('link', { name: 'Reef source' });
+  await reader.mouse.move(width / 2, height / 2);
+  await reader.mouse.wheel(0, 1000);
+  await reader.waitForFunction(
+    (link) => link.getBoundingClientRect().bottom <= innerHeight,
+    await source.elementHandle(),
+    { timeout: 2000 },
+  );
+  const box = await source.boundingBox();
+  console.log(`Reef source at ${width}×${height}: y=${box.y} to ${box.y + box.height}`);
+  assert.ok(box.y >= 0 && box.y + box.height <= height);
+}
 await reader.close();
 
 // (software raster in headless: DPR 1 keeps it near real frame rates)
