@@ -202,7 +202,7 @@ Rules:
 
 - report coordinates, not "on screen: true". A boolean let a broken popover pass four rounds of review elsewhere
 - run headless captures at device scale 1: the browser rasterises in software and a heavy scene slows down
-- frame rates on a loaded machine are noise. The reef receipts were taken at a load average of 56 to 63, with 4 to 26 fps
+- frame rates on a loaded machine are noise. The original reef run recorded 4 to 26 fps at a load average of 56 to 63
 
 ## The reef receipts
 
@@ -210,9 +210,9 @@ The library-built reef passes the mockup's six scenarios (`docs/receipts/reef/me
 
 - S1 first screen: 540 × 960 stage, 3 sharks, `// listening: nothing yet`
 - S2 the first line lands in bar 1
-- S3 breakdown: the bait ball pulls in by 23% (bar 7) and 38% (bar 8) against the groove
-- S4 drop: flash 0.78, speed ×6.6 to ×7.1, two of three sharks cut through the ball (passes at 0.039), the ball scatters ×3.55
-- S5 D key: flash 0 → 0.74, all three sharks cut through the ball
+- S3 breakdown: the bait ball pulls in by 20% (bar 7) and 38% (bar 8) against the groove
+- S4 drop: flash 0.71, speed ×6.7 to ×6.8, the ball scatters ×3.12. By the pre-D probe all three sharks have passed through it (closest 0.0356, 0.0384, 0.0399)
+- S5 D key: flash 0 → 0.75, all three sharks cut through the ball by S6
 - S6 Z key: the code fades out and the float moves to (0.28, 0.56)
 - minimal: the code types to `// groove`, the playhead moves, bar 4 after 6.5 s
 

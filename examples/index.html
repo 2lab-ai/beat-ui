@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>@2lab.ai/beat-ui</title>
 <style>
   body { margin: 0; background: #f4fbfb; color: #101414; font: 16px/1.55 "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace; }
   main { max-width: 760px; margin: 0 auto; padding: 56px 24px; }
   h1 { font-size: 1.6em; margin: 0 0 .2em; }
   p.lead { color: #4b5c5c; margin: 0 0 2em; }
+  a { color: inherit; }
   a.card { display: block; text-decoration: none; color: inherit; border: 1.5px solid #101414; padding: 18px 20px; margin: 0 0 14px; background: #fff; }
   a.card:hover { box-shadow: 5px 5px 0 #101414; }
   a.card b { display: block; font-size: 1.1em; }
@@ -18,10 +18,13 @@
 <body>
 <main>
   <h1>@2lab.ai/beat-ui</h1>
-  <p class="lead">Beat-synced live-code visuals as zero-dependency TypeScript patterns.</p>
-  <a class="card" href="%BASE_URL%reef/"><b>reef</b>A beat writes its own Strudel code while three ASCII sharks circle a float and hunt on the drop. Space · D · Z.</a>
-  <a class="card" href="%BASE_URL%minimal/"><b>minimal</b>A two-section beat, its code typing itself, and the beat grid — 70 lines.</a>
-  <h2>The patterns</h2>
+  <p class="lead">Beat UI is a zero-dependency TypeScript library for beat-synced visuals. One Web Audio clock drives the sound, the code on screen and the animation.</p>
+  <a class="card" href="%BASE_URL%reef"><b>Reef</b>Watch three ASCII sharks hunt on the drop while a 140 BPM track writes its own code.</a>
+  <a class="card" href="%BASE_URL%minimal"><b>Minimal</b>Follow a 124 BPM drum loop in the code and on a 16-step beat grid.</a>
+  <p><a href="https://github.com/2lab-ai/beat-ui">Source on GitHub</a> · <a href="https://github.com/2lab-ai/beat-ui/blob/main/docs/patterns.md">Pattern guide</a></p>
+  <h2>How does Beat UI keep time?</h2>
+  <p>BeatClock schedules sounds ahead of time. On each frame, the visualizer reads the audio clock and shows only the steps you can hear. The same score supplies the notes, code and grid.</p>
+  <h2>The 12 patterns</h2>
   <ol>
     <li>One clock for sound and picture (BeatClock)</li>
     <li>The score is the single source of truth (arrange, patterns)</li>
@@ -29,7 +32,7 @@
     <li>A typewriter that edits like a person (Typewriter, CodeView)</li>
     <li>The beat grid (beatGridHtml)</li>
     <li>The pitch roll (PitchRoll)</li>
-    <li>A canvas drawn in cells (cellGrid, paintWater, causticNet)</li>
+    <li>A canvas drawn in cells (cellGrid, paintWater, drawCaustics)</li>
     <li>A spine creature (makeSpine, moveSpine, rasterSpine)</li>
     <li>A bait ball (swimSwarm)</li>
     <li>The drop and a hunt that answers it (DropState, steerHunter)</li>

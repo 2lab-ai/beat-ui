@@ -1,13 +1,13 @@
 {
-  "url": "/beat-ui/reef/",
+  "url": "/beat-ui/reef",
   "errors": [],
   "log": [
     {
       "shot": "s1-idle",
       "note": "S1: first screen before play",
-      "at": "2026-11-10T04:24:55.120Z",
+      "at": "2026-12-17T09:53:12.610Z",
       "state": {
-        "fps": 103.2,
+        "fps": 61,
         "playing": false,
         "section": "idle",
         "bar": 1,
@@ -20,46 +20,46 @@
           "y": 0.87
         },
         "ball": {
-          "x": 0.3182,
-          "y": 0.9064,
+          "x": 0.3188,
+          "y": 0.9067,
           "n": 36
         },
         "fishAlive": 36,
         "fishEaten": 0,
         "firstLand": null,
-        "ballSpread": 0.0998,
+        "ballSpread": 0.0995,
         "sharks": [
           {
             "kind": "hammerhead",
             "snout": {
-              "x": 0.3651,
-              "y": 0.5899
+              "x": 0.3655,
+              "y": 0.589
             },
             "speed": 0.0525,
-            "aimOffBallDeg": 26.8,
-            "distBall": 0.32,
+            "aimOffBallDeg": 27.6,
+            "distBall": 0.3212,
             "sinceDrop": null
           },
           {
             "kind": "blacktip",
             "snout": {
-              "x": 0.1779,
-              "y": 0.8341
+              "x": 0.1784,
+              "y": 0.8335
             },
             "speed": 0.0496,
-            "aimOffBallDeg": 107.6,
-            "distBall": 0.1578,
+            "aimOffBallDeg": 106.8,
+            "distBall": 0.1584,
             "sinceDrop": null
           },
           {
             "kind": "zebra",
             "snout": {
-              "x": 0.1268,
-              "y": 0.3365
+              "x": 0.1277,
+              "y": 0.3359
             },
             "speed": 0.0548,
-            "aimOffBallDeg": 104.2,
-            "distBall": 0.6012,
+            "aimOffBallDeg": 105.9,
+            "distBall": 0.602,
             "sinceDrop": null
           }
         ],
@@ -89,7 +89,7 @@
     {
       "probe": "first-bar (0.9 s after click)",
       "state": {
-        "fps": 96.9,
+        "fps": 54.1,
         "playing": true,
         "section": "intro",
         "bar": 1,
@@ -102,7 +102,7 @@
           "y": 0.87
         },
         "ball": {
-          "x": 0.3183,
+          "x": 0.3204,
           "y": 0.9114,
           "n": 36
         },
@@ -112,46 +112,46 @@
           "bar": 1,
           "step": 1
         },
-        "ballSpread": 0.0939,
+        "ballSpread": 0.094,
         "sharks": [
           {
             "kind": "hammerhead",
             "snout": {
-              "x": 0.3474,
-              "y": 0.6542
+              "x": 0.3467,
+              "y": 0.6453
             },
             "speed": 0.0595,
-            "aimOffBallDeg": 9.4,
-            "distBall": 0.2589,
+            "aimOffBallDeg": 3.2,
+            "distBall": 0.2674,
             "sinceDrop": null
           },
           {
             "kind": "blacktip",
             "snout": {
-              "x": 0.1211,
-              "y": 0.8609
+              "x": 0.1291,
+              "y": 0.8598
             },
             "speed": 0.0559,
-            "aimOffBallDeg": 158.7,
-            "distBall": 0.2036,
+            "aimOffBallDeg": 152.9,
+            "distBall": 0.1982,
             "sinceDrop": null
           },
           {
             "kind": "zebra",
             "snout": {
-              "x": 0.0626,
-              "y": 0.3641
+              "x": 0.0691,
+              "y": 0.3566
             },
-            "speed": 0.0624,
-            "aimOffBallDeg": 73.6,
-            "distBall": 0.6041,
+            "speed": 0.0623,
+            "aimOffBallDeg": 79,
+            "distBall": 0.609,
             "sinceDrop": null
           }
         ],
         "code": [
           "x = demo(\"reef_beat\")",
           "setcpm(140/4)",
-          "//\"",
+          "// con\"",
           "// kick: s(\"bd\").bank(\"RolandTR909\")",
           "// clap: s(\"cp\").bank(\"RolandTR909\").room(.2)",
           "// hhc: s(\"hh\").bank(\"RolandTR909\").gain(.5)",
@@ -174,9 +174,9 @@
     {
       "shot": "s2-playing",
       "note": "S2: ~2.6 s after \"hear it on a demo song\"",
-      "at": "2026-11-10T04:24:58.123Z",
+      "at": "2026-12-17T09:53:15.460Z",
       "state": {
-        "fps": 100.2,
+        "fps": 60,
         "playing": true,
         "section": "intro",
         "bar": 2,
@@ -189,8 +189,8 @@
           "y": 0.87
         },
         "ball": {
-          "x": 0.2785,
-          "y": 0.8848,
+          "x": 0.2808,
+          "y": 0.8881,
           "n": 36
         },
         "fishAlive": 36,
@@ -199,39 +199,39 @@
           "bar": 1,
           "step": 1
         },
-        "ballSpread": 0.0979,
+        "ballSpread": 0.0968,
         "sharks": [
           {
             "kind": "hammerhead",
             "snout": {
-              "x": 0.3996,
-              "y": 0.7429
+              "x": 0.3901,
+              "y": 0.7379
             },
-            "speed": 0.0621,
-            "aimOffBallDeg": 97.8,
-            "distBall": 0.1866,
+            "speed": 0.0622,
+            "aimOffBallDeg": 87.7,
+            "distBall": 0.1857,
             "sinceDrop": null
           },
           {
             "kind": "blacktip",
             "snout": {
-              "x": 0.0306,
-              "y": 0.8268
+              "x": 0.0365,
+              "y": 0.8342
             },
-            "speed": 0.0583,
-            "aimOffBallDeg": 145.7,
-            "distBall": 0.2546,
+            "speed": 0.0584,
+            "aimOffBallDeg": 150.4,
+            "distBall": 0.2502,
             "sinceDrop": null
           },
           {
             "kind": "zebra",
             "snout": {
-              "x": 0.0239,
-              "y": 0.465
+              "x": 0.0203,
+              "y": 0.4521
             },
-            "speed": 0.0652,
-            "aimOffBallDeg": 25.4,
-            "distBall": 0.491,
+            "speed": 0.0653,
+            "aimOffBallDeg": 31.4,
+            "distBall": 0.5079,
             "sinceDrop": null
           }
         ],
@@ -274,8 +274,8 @@
           "y": 0.87
         },
         "ball": {
-          "x": 0.3806,
-          "y": 0.8552,
+          "x": 0.3868,
+          "y": 0.8456,
           "n": 36
         },
         "fishAlive": 36,
@@ -284,39 +284,39 @@
           "bar": 1,
           "step": 1
         },
-        "ballSpread": 0.0887,
+        "ballSpread": 0.0902,
         "sharks": [
           {
             "kind": "hammerhead",
             "snout": {
-              "x": 0.4733,
-              "y": 0.9101
+              "x": 0.4832,
+              "y": 0.9053
             },
-            "speed": 0.063,
-            "aimOffBallDeg": 93.6,
-            "distBall": 0.1077,
+            "speed": 0.0623,
+            "aimOffBallDeg": 99.4,
+            "distBall": 0.1134,
             "sinceDrop": null
           },
           {
             "kind": "blacktip",
             "snout": {
-              "x": 0.059,
-              "y": 0.6597
+              "x": 0.056,
+              "y": 0.6612
             },
-            "speed": 0.0591,
-            "aimOffBallDeg": 60.2,
-            "distBall": 0.3763,
+            "speed": 0.0585,
+            "aimOffBallDeg": 58.9,
+            "distBall": 0.3787,
             "sinceDrop": null
           },
           {
             "kind": "zebra",
             "snout": {
-              "x": 0.1458,
-              "y": 0.6283
+              "x": 0.1517,
+              "y": 0.6138
             },
-            "speed": 0.0661,
-            "aimOffBallDeg": 34.2,
-            "distBall": 0.3265,
+            "speed": 0.0654,
+            "aimOffBallDeg": 40.5,
+            "distBall": 0.3302,
             "sinceDrop": null
           }
         ],
@@ -346,9 +346,9 @@
     {
       "shot": "s3-breakdown",
       "note": "S3: breakdown, bar 7",
-      "at": "2026-11-10T04:25:05.956Z",
+      "at": "2026-12-17T09:53:23.287Z",
       "state": {
-        "fps": 98,
+        "fps": 60,
         "playing": true,
         "section": "breakdown",
         "bar": 7,
@@ -361,8 +361,8 @@
           "y": 0.87
         },
         "ball": {
-          "x": 0.354,
-          "y": 0.8447,
+          "x": 0.3477,
+          "y": 0.837,
           "n": 36
         },
         "fishAlive": 36,
@@ -371,39 +371,39 @@
           "bar": 1,
           "step": 1
         },
-        "ballSpread": 0.0682,
+        "ballSpread": 0.0719,
         "sharks": [
           {
             "kind": "hammerhead",
             "snout": {
-              "x": 0.2524,
-              "y": 0.9429
+              "x": 0.2703,
+              "y": 0.9459
             },
             "speed": 0.0529,
-            "aimOffBallDeg": 138.4,
-            "distBall": 0.1413,
+            "aimOffBallDeg": 132.7,
+            "distBall": 0.1336,
             "sinceDrop": null
           },
           {
             "kind": "blacktip",
             "snout": {
-              "x": 0.2005,
-              "y": 0.7705
+              "x": 0.2146,
+              "y": 0.7669
             },
             "speed": 0.0496,
-            "aimOffBallDeg": 83.2,
-            "distBall": 0.1705,
+            "aimOffBallDeg": 56.1,
+            "distBall": 0.1504,
             "sinceDrop": null
           },
           {
             "kind": "zebra",
             "snout": {
-              "x": 0.3951,
-              "y": 0.5783
+              "x": 0.3362,
+              "y": 0.4688
             },
             "speed": 0.0555,
-            "aimOffBallDeg": 131.5,
-            "distBall": 0.2695,
+            "aimOffBallDeg": 176,
+            "distBall": 0.3683,
             "sinceDrop": null
           }
         ],
@@ -433,7 +433,7 @@
     {
       "probe": "pre-drop",
       "state": {
-        "fps": 74.4,
+        "fps": 60,
         "playing": true,
         "section": "breakdown",
         "bar": 8,
@@ -446,8 +446,8 @@
           "y": 0.87
         },
         "ball": {
-          "x": 0.3363,
-          "y": 0.9136,
+          "x": 0.3456,
+          "y": 0.914,
           "n": 36
         },
         "fishAlive": 36,
@@ -456,39 +456,39 @@
           "bar": 1,
           "step": 1
         },
-        "ballSpread": 0.0548,
+        "ballSpread": 0.0557,
         "sharks": [
           {
             "kind": "hammerhead",
             "snout": {
-              "x": 0.1314,
-              "y": 0.9795
+              "x": 0.1415,
+              "y": 0.9767
             },
             "speed": 0.0528,
-            "aimOffBallDeg": 170,
-            "distBall": 0.2153,
+            "aimOffBallDeg": 156.6,
+            "distBall": 0.2136,
             "sinceDrop": null
           },
           {
             "kind": "blacktip",
             "snout": {
-              "x": 0.1073,
-              "y": 0.8307
+              "x": 0.1474,
+              "y": 0.8633
             },
             "speed": 0.0496,
-            "aimOffBallDeg": 165.1,
-            "distBall": 0.2436,
+            "aimOffBallDeg": 151,
+            "distBall": 0.2046,
             "sinceDrop": null
           },
           {
             "kind": "zebra",
             "snout": {
-              "x": 0.485,
-              "y": 0.4851
+              "x": 0.2951,
+              "y": 0.3364
             },
             "speed": 0.0554,
-            "aimOffBallDeg": 174.9,
-            "distBall": 0.4535,
+            "aimOffBallDeg": 136.9,
+            "distBall": 0.5798,
             "sinceDrop": null
           }
         ],
@@ -518,23 +518,23 @@
     {
       "shot": "s4-drop",
       "note": "S4: 0.9 s after the drop (bar 9)",
-      "at": "2026-11-10T04:25:12.086Z",
+      "at": "2026-12-17T09:53:27.596Z",
       "state": {
-        "fps": 105.2,
+        "fps": 60,
         "playing": true,
         "section": "drop",
         "bar": 9,
-        "step": 10,
-        "hunger": 0.8836,
-        "dropK": 0.7817,
+        "step": 9,
+        "hunger": 0.8445,
+        "dropK": 0.7084,
         "codeHidden": false,
         "float": {
           "x": 0.33,
           "y": 0.87
         },
         "ball": {
-          "x": 0.1964,
-          "y": 1.0039,
+          "x": 0.2374,
+          "y": 0.961,
           "n": 36
         },
         "fishAlive": 36,
@@ -543,54 +543,54 @@
           "bar": 1,
           "step": 1
         },
-        "ballSpread": 0.1946,
+        "ballSpread": 0.1739,
         "sharks": [
           {
             "kind": "hammerhead",
             "snout": {
-              "x": 0.0071,
-              "y": 0.8476
+              "x": -0.0012,
+              "y": 0.7943
             },
-            "speed": 0.3751,
-            "aimOffBallDeg": 112.7,
-            "distBall": 0.2455,
+            "speed": 0.3575,
+            "aimOffBallDeg": 91.6,
+            "distBall": 0.2911,
             "sinceDrop": {
-              "distAtDrop": 0.2256,
-              "closest": 0.2083,
+              "distAtDrop": 0.2187,
+              "closest": 0.2094,
               "speedAtDrop": 0.0528,
-              "topSpeed": 0.373
+              "topSpeed": 0.3582
             }
           },
           {
             "kind": "blacktip",
             "snout": {
-              "x": 0.0669,
-              "y": 0.6725
+              "x": 0.1083,
+              "y": 0.6686
             },
-            "speed": 0.3262,
-            "aimOffBallDeg": 115.8,
-            "distBall": 0.3559,
+            "speed": 0.3312,
+            "aimOffBallDeg": 95.5,
+            "distBall": 0.3196,
             "sinceDrop": {
-              "distAtDrop": 0.2484,
-              "closest": 0.2456,
+              "distAtDrop": 0.201,
+              "closest": 0.1968,
               "speedAtDrop": 0.0496,
-              "topSpeed": 0.3239
+              "topSpeed": 0.3314
             }
           },
           {
             "kind": "zebra",
             "snout": {
-              "x": 0.3374,
-              "y": 0.3734
+              "x": 0.1358,
+              "y": 0.4974
             },
-            "speed": 0.3647,
-            "aimOffBallDeg": 57.9,
-            "distBall": 0.6461,
+            "speed": 0.3688,
+            "aimOffBallDeg": 1.1,
+            "distBall": 0.4745,
             "sinceDrop": {
-              "distAtDrop": 0.5025,
-              "closest": 0.5025,
+              "distAtDrop": 0.593,
+              "closest": 0.4745,
               "speedAtDrop": 0.0554,
-              "topSpeed": 0.3622
+              "topSpeed": 0.3689
             }
           }
         ],
@@ -599,7 +599,7 @@
           "setcpm(140/4)  // drop",
           "const scale = \"Ab:minor\"",
           "kick: s(\"[bd ~ ~ ~] [bd ~ ~ bd] [~ ~ bd ~] [bd ~ ~ ~]\")\n  .bank(\"RolandTR909\")",
-          "// clap: s(\"cp\").bank(\"RolandTR909\").room(.2)",
+          "// clap: s.room(.2)",
           "// hhc: s(\"hh\").bank(\"RolandTR909\").gain(.5)",
           "hho: s(\"~ oh ~ oh ~ oh ~ oh\").bank(\"RolandTR909\")\n  .gain(.4)",
           "bassline: note(\"<c#3 ab2 b2 ab2>\").segment(8)\n  .s(\"sawtooth\").lpf(slider(#, 100, 4000))",
@@ -620,12 +620,12 @@
     {
       "probe": "pre-D-key",
       "state": {
-        "fps": 108,
+        "fps": 60,
         "playing": true,
         "section": "drop",
-        "bar": 13,
+        "bar": 12,
         "step": 6,
-        "hunger": 0.0472,
+        "hunger": 0.0473,
         "dropK": 0,
         "codeHidden": false,
         "float": {
@@ -633,64 +633,64 @@
           "y": 0.87
         },
         "ball": {
-          "x": 0.4021,
-          "y": 0.8919,
-          "n": 35
+          "x": 0.2834,
+          "y": 0.7898,
+          "n": 34
         },
-        "fishAlive": 36,
-        "fishEaten": 1,
+        "fishAlive": 35,
+        "fishEaten": 2,
         "firstLand": {
           "bar": 1,
           "step": 1
         },
-        "ballSpread": 0.1379,
+        "ballSpread": 0.1333,
         "sharks": [
           {
             "kind": "hammerhead",
             "snout": {
-              "x": 0.1739,
-              "y": 0.7104
+              "x": -0.0311,
+              "y": 0.7787
             },
-            "speed": 0.0784,
-            "aimOffBallDeg": 84.5,
-            "distBall": 0.2915,
+            "speed": 0.0849,
+            "aimOffBallDeg": 84.8,
+            "distBall": 0.3147,
             "sinceDrop": {
-              "distAtDrop": 0.2256,
-              "closest": 0.0388,
+              "distAtDrop": 0.2187,
+              "closest": 0.0356,
               "speedAtDrop": 0.0528,
-              "topSpeed": 0.4118
+              "topSpeed": 0.3965
             }
           },
           {
             "kind": "blacktip",
             "snout": {
-              "x": 0.0726,
-              "y": 0.5754
+              "x": 0.4144,
+              "y": 0.7073
             },
-            "speed": 0.0705,
-            "aimOffBallDeg": 148.2,
-            "distBall": 0.4569,
+            "speed": 0.0782,
+            "aimOffBallDeg": 86.7,
+            "distBall": 0.1548,
             "sinceDrop": {
-              "distAtDrop": 0.2484,
-              "closest": 0.0393,
+              "distAtDrop": 0.201,
+              "closest": 0.0384,
               "speedAtDrop": 0.0496,
-              "topSpeed": 0.3691
+              "topSpeed": 0.3584
             }
           },
           {
             "kind": "zebra",
             "snout": {
-              "x": 0.4281,
-              "y": 0.7872
+              "x": 0.1756,
+              "y": 0.5948
             },
-            "speed": 0.0917,
-            "aimOffBallDeg": 138.6,
-            "distBall": 0.1078,
+            "speed": 0.0912,
+            "aimOffBallDeg": 89.6,
+            "distBall": 0.2228,
             "sinceDrop": {
-              "distAtDrop": 0.5025,
-              "closest": 0.2148,
+              "distAtDrop": 0.593,
+              "closest": 0.0399,
               "speedAtDrop": 0.0554,
-              "topSpeed": 0.3907
+              "topSpeed": 0.4117
             }
           }
         ],
@@ -720,79 +720,79 @@
     {
       "shot": "s5-dkey",
       "note": "S5: 0.8 s after pressing D",
-      "at": "2026-11-10T04:25:17.582Z",
+      "at": "2026-12-17T09:53:33.181Z",
       "state": {
-        "fps": 96.3,
+        "fps": 60,
         "playing": true,
         "section": "drop",
-        "bar": 13,
+        "bar": 12,
         "step": 13,
-        "hunger": 0.8639,
-        "dropK": 0.7448,
+        "hunger": 0.8667,
+        "dropK": 0.75,
         "codeHidden": false,
         "float": {
           "x": 0.33,
           "y": 0.87
         },
         "ball": {
-          "x": 0.4389,
-          "y": 0.9945,
-          "n": 35
+          "x": 0.2025,
+          "y": 0.7758,
+          "n": 34
         },
         "fishAlive": 36,
-        "fishEaten": 1,
+        "fishEaten": 2,
         "firstLand": {
           "bar": 1,
           "step": 1
         },
-        "ballSpread": 0.2217,
+        "ballSpread": 0.2272,
         "sharks": [
           {
             "kind": "hammerhead",
             "snout": {
-              "x": 0.3509,
-              "y": 0.7837
+              "x": 0.1574,
+              "y": 0.745
             },
-            "speed": 0.3702,
-            "aimOffBallDeg": 6.8,
-            "distBall": 0.2285,
+            "speed": 0.4247,
+            "aimOffBallDeg": 13.6,
+            "distBall": 0.0546,
             "sinceDrop": {
-              "distAtDrop": 0.2915,
-              "closest": 0.2285,
-              "speedAtDrop": 0.0781,
-              "topSpeed": 0.3691
+              "distAtDrop": 0.3147,
+              "closest": 0.0546,
+              "speedAtDrop": 0.0849,
+              "topSpeed": 0.4204
             }
           },
           {
             "kind": "blacktip",
             "snout": {
-              "x": 0.2199,
-              "y": 0.4739
+              "x": 0.2215,
+              "y": 0.7765
             },
-            "speed": 0.3399,
-            "aimOffBallDeg": 49.6,
-            "distBall": 0.5648,
+            "speed": 0.3595,
+            "aimOffBallDeg": 60,
+            "distBall": 0.019,
             "sinceDrop": {
-              "distAtDrop": 0.458,
-              "closest": 0.458,
-              "speedAtDrop": 0.0704,
-              "topSpeed": 0.3395
+              "distAtDrop": 0.1548,
+              "closest": 0.0385,
+              "speedAtDrop": 0.0782,
+              "topSpeed": 0.3973
             }
           },
           {
             "kind": "zebra",
             "snout": {
-              "x": 0.591,
-              "y": 0.9368
+              "x": 0.3172,
+              "y": 0.7544
             },
-            "speed": 0.4418,
-            "aimOffBallDeg": 56.1,
-            "distBall": 0.1626,
+            "speed": 0.4566,
+            "aimOffBallDeg": 60.8,
+            "distBall": 0.1166,
             "sinceDrop": {
-              "distAtDrop": 0.1105,
-              "closest": 0.1105,
+              "distAtDrop": 0.2228,
+              "closest": 0.1166,
               "speedAtDrop": 0.0912,
-              "topSpeed": 0.4409
+              "topSpeed": 0.4542
             }
           }
         ],
@@ -822,79 +822,79 @@
     {
       "shot": "s6-codehidden",
       "note": "S6: 1.8 s after pressing Z",
-      "at": "2026-11-10T04:25:19.502Z",
+      "at": "2026-12-17T09:53:35.041Z",
       "state": {
-        "fps": 118,
+        "fps": 60,
         "playing": true,
         "section": "drop",
-        "bar": 14,
-        "step": 16,
-        "hunger": 0.5364,
-        "dropK": 0.1307,
+        "bar": 13,
+        "step": 15,
+        "hunger": 0.5556,
+        "dropK": 0.1667,
         "codeHidden": true,
         "float": {
           "x": 0.2805,
           "y": 0.563
         },
         "ball": {
-          "x": 0.2184,
-          "y": 0.7396,
-          "n": 32
+          "x": 0.315,
+          "y": 0.5953,
+          "n": 36
         },
-        "fishAlive": 32,
-        "fishEaten": 5,
+        "fishAlive": 36,
+        "fishEaten": 2,
         "firstLand": {
           "bar": 1,
           "step": 1
         },
-        "ballSpread": 0.2334,
+        "ballSpread": 0.1731,
         "sharks": [
           {
             "kind": "hammerhead",
             "snout": {
-              "x": 0.1464,
-              "y": 1.0162
+              "x": 0.2198,
+              "y": 1.1281
             },
-            "speed": 0.2012,
-            "aimOffBallDeg": 82.1,
-            "distBall": 0.2858,
+            "speed": 0.2009,
+            "aimOffBallDeg": 74.9,
+            "distBall": 0.5412,
             "sinceDrop": {
-              "distAtDrop": 0.2915,
-              "closest": 0.0385,
-              "speedAtDrop": 0.0781,
-              "topSpeed": 0.4035
+              "distAtDrop": 0.3147,
+              "closest": 0.0341,
+              "speedAtDrop": 0.0849,
+              "topSpeed": 0.4318
             }
           },
           {
             "kind": "blacktip",
             "snout": {
-              "x": 0.1757,
-              "y": 0.8631
+              "x": 0.3664,
+              "y": 0.9556
             },
-            "speed": 0.1727,
-            "aimOffBallDeg": 69.7,
-            "distBall": 0.1307,
+            "speed": 0.1952,
+            "aimOffBallDeg": 33.2,
+            "distBall": 0.3639,
             "sinceDrop": {
-              "distAtDrop": 0.458,
-              "closest": 0.0391,
-              "speedAtDrop": 0.0704,
-              "topSpeed": 0.3578
+              "distAtDrop": 0.1548,
+              "closest": 0.0385,
+              "speedAtDrop": 0.0782,
+              "topSpeed": 0.3973
             }
           },
           {
             "kind": "zebra",
             "snout": {
-              "x": 0.0837,
-              "y": 0.7777
+              "x": 0.3142,
+              "y": 0.6533
             },
-            "speed": 0.2269,
-            "aimOffBallDeg": 115.1,
-            "distBall": 0.14,
+            "speed": 0.3405,
+            "aimOffBallDeg": 163.7,
+            "distBall": 0.0579,
             "sinceDrop": {
-              "distAtDrop": 0.1105,
-              "closest": 0.0392,
+              "distAtDrop": 0.2228,
+              "closest": 0.0366,
               "speedAtDrop": 0.0912,
-              "topSpeed": 0.4512
+              "topSpeed": 0.4613
             }
           }
         ],
