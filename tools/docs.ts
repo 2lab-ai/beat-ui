@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { basename, dirname } from 'node:path';
 import type { Connect, HtmlTagDescriptor, Plugin } from 'vite';
 import { esc } from '../src/math';
 
+const analytics = readFileSync(new URL('./ga4.js', import.meta.url), 'utf8');
 const home = 'https://www.2lab.ai/beat-ui';
 const repository = 'https://github.com/2lab-ai/beat-ui';
 const pages = {
@@ -67,6 +69,7 @@ export function docs(base: string): Plugin {
       };
       const tags: HtmlTagDescriptor[] = [
         { tag: 'title', children: esc(title) },
+        { tag: 'script', attrs: { 'data-canonical': url, 'data-title': title }, children: analytics },
         { tag: 'link', attrs: { rel: 'canonical', href: url } },
         { tag: 'meta', attrs: { name: 'description', content: description } },
         { tag: 'meta', attrs: { property: 'og:type', content: 'website' } },

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
 import { Window } from 'happy-dom';
 
 const window = new Window({ settings: { disableJavaScriptEvaluation: true } });
@@ -14,9 +15,72 @@ const file = (name) => join('site-dist', base, name);
 const read = (name) => readFileSync(file(name), 'utf8');
 const pages = routes.map((slug) => parser.parseFromString(read(`${slug}/index.html`), 'text/html'));
 
+// Exercise the inline script from the built HTML, without ever contacting Google.
+const measurementId = 'G-R7C8CHD45C';
+function visit(page, url, referrer = '', disabled = false) {
+  const scripts = [...page.querySelectorAll('script[data-canonical]')];
+  assert.equal(scripts.length, 1);
+  const document = parser.parseFromString('<html><head></head></html>', 'text/html');
+  Object.defineProperties(document, {
+    currentScript: { value: scripts[0] },
+    referrer: { value: referrer },
+    title: { value: 'Private live title' },
+  });
+  const browser = { [`ga-disable-${measurementId}`]: disabled };
+  runInNewContext(scripts[0].textContent, { window: browser, location: new URL(url), document, URL });
+  const calls = Array.from(browser.dataLayer ?? [], (call) => Array.from(call));
+  return { calls: structuredClone(calls), tags: [...document.querySelectorAll('script[src]')] };
+}
+
 for (const [index, page] of pages.entries()) {
   const slug = routes[index];
   const canonical = slug ? `${origin}/${slug}` : origin;
+  test(`${canonical} queues one manual, sanitized page view before loading GA4`, () => {
+    const { calls, tags } = visit(
+      page,
+      `${canonical}?utm_source=search&email=private@example.test#token`,
+      'https://search.example/test?q=private#hash',
+    );
+    assert.equal(tags.length, 1);
+    assert.equal(tags[0].src, `https://www.googletagmanager.com/gtag/js?id=${measurementId}`);
+    assert.equal(tags[0].referrerPolicy, 'no-referrer');
+    assert.equal(tags[0].async, true);
+    const fields = { page_location: canonical, page_title: page.title, page_referrer: 'https://search.example' };
+    assert.equal(calls[0][0], 'js');
+    assert.deepEqual(calls.slice(1), [
+      ['set', fields],
+      [
+        'config',
+        measurementId,
+        {
+          send_page_view: false,
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+        },
+      ],
+      ['event', 'page_view', { ...fields, send_to: measurementId }],
+    ]);
+    for (const source of ['', 'https://www.2lab.ai/private?secret', 'https://2lab.ai/account', 'file:///private']) {
+      assert.equal(visit(page, canonical, source).calls.at(-1)[2].page_referrer, '');
+    }
+  });
+
+  test(`${canonical} skips previews, other paths and opted-out visitors`, () => {
+    const path = new URL(canonical).pathname;
+    for (const url of [
+      `http://localhost:5173${path}`,
+      `https://preview.vercel.app${path}`,
+      `https://beat-ui.2lab.ai${path}`,
+      `https://2lab.ai${path}`,
+      `http://www.2lab.ai${path}`,
+      `${canonical}/`,
+      `${origin}/missing`,
+      slug ? origin : `${origin}/minimal`,
+    ]) {
+      assert.deepEqual(visit(page, url), { calls: [], tags: [] }, url);
+    }
+    assert.deepEqual(visit(page, canonical, '', true), { calls: [], tags: [] });
+  });
   const meta = (key) => page.querySelector(`meta[name="${key}"], meta[property="${key}"]`)?.content;
   test(`${canonical} has one identity across search, sharing and structured data`, () => {
     assert.deepEqual(
